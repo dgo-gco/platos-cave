@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d0c">
+  <title>Cave Engine — The Evolution of Shadows</title>
+</head>
+<body>
+  <main>
+    <div id="world" role="img" aria-label="Three seated prisoners face shadows cast by a fire. Daylight enters through an opening to their right."></div>
+    <div class="veil"></div>
+    <header class="masthead">
+      <span class="brand"><i aria-hidden="true"></i> Cave Engine</span>
+      <span id="stage" class="stage">01 / 06</span>
+    </header>
+    <section class="chapter" aria-labelledby="chapter-title">
+      <p class="eyebrow"><span></span> The Evolution of Shadows</p>
+      <h1 id="chapter-title" aria-live="polite"><span>Plato&rsquo;s</span> <em>Cave.</em></h1>
+      <p id="chapter-line" class="line">They had only ever seen the shadows.</p>
+      <section id="web" aria-label="The Cave Index" hidden>
+        <form role="search">
+          <label for="web-query">Search the Cave Index</label>
+          <div class="web-query">
+            <input id="web-query" type="search" maxlength="60" autocomplete="off">
+            <button type="submit">Search</button>
+          </div>
+        </form>
+        <p data-web-summary role="status"></p>
+        <div data-web-links></div>
+      </section>
+      <section id="social" aria-label="Your feed" hidden>
+        <p data-social-status role="status"></p>
+        <div class="feed-actions">
+          <button type="button" data-reaction="like">Like</button>
+          <button type="button" data-reaction="skip">Skip</button>
+          <button type="button" data-reaction="reset">Reset feed</button>
+        </div>
+      </section>
+    </section>
+    <footer>
+      <span id="hint">Move to look</span>
+      <nav aria-label="Historical stages">
+        <button class="era-button" id="era-back" type="button" aria-disabled="true" hidden>
+          <span aria-hidden="true">&larr;</span> <span>Firelight</span>
+        </button>
+        <button class="era-button" id="era-next" type="button" aria-disabled="true" hidden>
+          <span>Cinema</span> <span aria-hidden="true">&rarr;</span>
+        </button>
+      </nav>
+      <button id="still" type="button" aria-pressed="false">Pause motion</button>
+    </footer>
+    <p id="status" role="status" hidden></p>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
