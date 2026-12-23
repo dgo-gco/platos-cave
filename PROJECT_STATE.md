@@ -13,12 +13,14 @@ A persistent cave reinterprets Plato’s allegory through the evolution of media
 
 5. **Social Media.** The desktop gives way to three personalized feeds. Like and Skip adjust topic weights in the middle feed. Reset restores the initial ranking. The other two feeds illustrate different viewing histories. Daylight remains visible beside the displays.
 
+6. **Artificial Intelligence.** Three personalized feeds fade into a single prompt-driven projection. Viewers can change the subject, setting and time of day, or generate another variation. The daylight opening remains visible on the right.
+
 ## Architecture and decisions
 
-Vite serves the vanilla JavaScript app. The shared Three.js scene, camera, figures and exterior remain mounted while the chapters change. `src/core/timeline.js` interpolates stage progress. `src/eras` owns the era-specific lights, props and film. Cinema uses a 480 × 270 canvas texture updated at 16 frames per second. Television uses a 352 × 264 canvas texture updated at 15 frames per second. The Internet stage updates its 480 × 360 canvas texture only when the viewer interacts. The directory uses local content. Social Media ranks a local set of posts with in-memory topic weights and redraws its 224 × 384 textures on interaction. The fire uses one static 1024-pixel shadow map. Assets are procedural.
+Vite serves the vanilla JavaScript app. The shared Three.js scene, camera, figures and exterior remain mounted while the chapters change. `src/core/timeline.js` interpolates stage progress. `src/eras` owns the era-specific lights, props and film. Cinema uses a 480 × 270 canvas texture updated at 16 frames per second. Television uses a 352 × 264 canvas texture updated at 15 frames per second. The Internet stage updates its 480 × 360 canvas texture only when the viewer interacts. The directory uses local content. Social Media ranks a local set of posts with in-memory topic weights and redraws its 224 × 384 textures on interaction. The AI exhibit is an offline procedural simulation. It composes a 640 × 360 canvas from supported prompt keywords and a deterministic variation seed. The fire uses one static 1024-pixel shadow map. Assets are procedural.
 
 The WSL production build passed. Chrome checks covered forward and reverse transitions, stage bounds, the shared canvas, desktop and mobile framing, pause and reduced-motion behavior. WebGL 2 is required. Performance on Intel HD 520 still needs a device test.
 
-## Next milestone
+## Next pass
 
-Prototype the Artificial Intelligence era and its transition from Social Media while retaining the same cave and opening.
+All six eras are implemented. The next pass is to test performance on older integrated graphics and refine the experience based on that device test.

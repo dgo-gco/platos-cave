@@ -87,7 +87,7 @@ export function buildSocial(scene, controls, signal, repaint) {
   const shell = new THREE.BoxGeometry(1, 1, 1);
   const face = new THREE.PlaneGeometry(1.52, 2.63);
   const feeds = [];
-  for (const [x, y, angle] of [[-3.63, 2.58, .26], [-1.30, 2.9, .12], [1.01, 2.60, -.08]]) {
+  for (const [x, y, angle] of [[-3.63, 2.58, .26], [-1.30, 2.60, .12], [1.01, 2.60, -.08]]) {
     const display = new THREE.Group();
     group.add(display);
     display.position.set(x, y, -4.18);

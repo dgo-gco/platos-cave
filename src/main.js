@@ -9,6 +9,7 @@ import { buildCinema } from './eras/cinema.js';
 import { buildTelevision } from './eras/television.js';
 import { buildInternet } from './eras/internet.js';
 import { buildSocial } from './eras/social.js';
+import { buildIntelligence } from './eras/intelligence.js';
 import { createTimeline } from './core/timeline.js';
 
 const world = document.querySelector('#world');
@@ -22,6 +23,7 @@ const title = document.querySelector('#chapter-title');
 const line = document.querySelector('#chapter-line');
 const web = document.querySelector('#web');
 const socialControls = document.querySelector('#social');
+const aiControls = document.querySelector('#ai');
 const chapters = [
   {
     name: 'Firelight',
@@ -58,6 +60,13 @@ const chapters = [
     line: 'Each viewer saw a different feed.',
     description: 'The same three seated figures face individual feeds. Likes and skips change the middle display. The daylight opening remains visible on the right.',
   },
+  {
+    name: 'AI',
+    heading: 'Artificial',
+    title: 'Intelligence.',
+    line: 'The shadows answered back.',
+    description: 'The three seated figures face a generated scene that changes with the viewer’s prompt. Daylight enters through the opening to their right.',
+  },
 ];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let paused = reducedMotion.matches;
@@ -80,6 +89,9 @@ function start() {
   const internet = buildInternet(scene, web, events.signal);
   const social = buildSocial(scene, socialControls, events.signal, () => {
     if (paused && !socialControls.hidden) draw();
+  });
+  const intelligence = buildIntelligence(scene, aiControls, events.signal, () => {
+    if (paused && !aiControls.hidden) renderEra();
   });
   const timeline = createTimeline();
   let selectedStage = 0;
@@ -107,7 +119,9 @@ function start() {
       * (1 - THREE.MathUtils.smoothstep(position, 2.04, 2.62));
     const network = THREE.MathUtils.smoothstep(position, 2.42, 2.96)
       * (1 - THREE.MathUtils.smoothstep(position, 3.04, 3.64));
-    const feed = THREE.MathUtils.smoothstep(position, 3.4, 3.96);
+    const feed = THREE.MathUtils.smoothstep(position, 3.4, 3.96)
+      * (1 - THREE.MathUtils.smoothstep(position, 4.04, 4.63));
+    const generated = THREE.MathUtils.smoothstep(position, 4.42, 4.96);
     flicker(elapsed, fire);
     if (projection > 0) filmTime += delta;
     if (broadcast > 0) broadcastTime += delta;
@@ -115,6 +129,7 @@ function start() {
     television.update(broadcastTime, broadcast);
     internet.update(network);
     social.update(feed);
+    intelligence.update(generated, delta, paused);
 
     const index = Math.round(position);
     if (visibleStage !== index) {
@@ -127,7 +142,9 @@ function start() {
       world.setAttribute('aria-label', chapter.description);
       web.hidden = chapter.name !== 'Internet';
       socialControls.hidden = chapter.name !== 'Social Media';
-      title.classList.toggle('long-title', !socialControls.hidden);
+      aiControls.hidden = chapter.name !== 'AI';
+      title.classList.toggle('long-title', !socialControls.hidden || !aiControls.hidden);
+      title.classList.toggle('ai-title', !aiControls.hidden);
     }
     draw();
   }
@@ -212,7 +229,7 @@ function start() {
   function dispose() {
     cancelAnimationFrame(frame);
     events.abort();
-    const resources = new Set([cinema.texture, television.texture, internet.texture, ...social.textures]);
+    const resources = new Set([cinema.texture, television.texture, internet.texture, ...social.textures, intelligence.texture]);
     scene.traverse((object) => {
       if (object.geometry) resources.add(object.geometry);
       if (object.material) resources.add(object.material);

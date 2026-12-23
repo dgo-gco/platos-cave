@@ -37,6 +37,21 @@
           <button type="button" data-reaction="reset">Reset feed</button>
         </div>
       </section>
+      <section id="ai" aria-label="AI image generation exhibit" hidden>
+        <form aria-describedby="ai-mode">
+          <label for="ai-prompt">Describe an image</label>
+          <div class="ai-query">
+            <input id="ai-prompt" type="text" maxlength="96" required autocomplete="off">
+            <button type="submit">Generate</button>
+          </div>
+        </form>
+        <div class="ai-examples" aria-label="Example prompts">
+          <button type="button" data-prompt="A tree on the coast at night">Coast at night</button>
+          <button type="button" data-prompt="An urn among desert dunes at dusk">Desert at dusk</button>
+        </div>
+        <p id="ai-mode">Local simulation of AI image generation</p>
+        <p data-ai-status role="status"></p>
+      </section>
     </section>
     <footer>
       <span id="hint">Move to look</span>
